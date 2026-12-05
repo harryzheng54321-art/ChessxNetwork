@@ -37,7 +37,7 @@ flowchart TD
 - Pieces were also given an edge to the square they occupied.
 - The first special case were 'long-range batteries' of e.g. rook/rook, rook/queen, or bishop/queen.
 - Another special case was bishop/pawn or queen/pawn, where a 'short-range battery' was formed.
-- These special cases are perhaps best imagined as what would happen if there were multiple exchanges on a given square, and whether a piece could be legally involved in those exchanges - therefore capturing this idea of influece more completely than relying solely on e.g. legal moves.
+- These special cases are perhaps best imagined as what would happen if there were multiple exchanges on a given square, and whether a piece could be involved in those exchanges - therefore capturing this idea of influence more completely than relying solely on e.g. legal moves, or python-chess board.attack() which includes squares occupied by pieces but nothing beyond that.
 
 <p align="center">
   <img src="assets/normal.png" width="30%">
@@ -94,6 +94,7 @@ The features were split into 3 main categories:
 2. **Material Dynamics**
 
 - Standard piece values were assigned, with the king not considered.
+  
 | Piece | Value |
 |---|---:|
 | Pawn | 1 |
@@ -233,12 +234,11 @@ Measures of centrality investigate the structural importance of specific pieces 
 
 For an undirected graph containing $N$ nodes:
 
-$$
-C_B(v) =
-\frac{2}{(N-1)(N-2)}
-\sum_{\substack{s<t\\s,t\neq v}}
+```math
+C_B(v) = \frac{2}{(N-1)(N-2)}
+\sum_{\substack{s\lt t\\s,t\neq v}}
 \frac{\sigma_{st}(v)}{\sigma_{st}}
-$$
+```
 
 where $\sigma_{st}$ is the number of shortest paths between nodes $s$ and $t$, and $\sigma_{st}(v)$ is the number passing through node $v$. Disconnected pairs contribute zero.
 
@@ -348,9 +348,10 @@ A subset of the features mentioned were also used to characterise individual sid
 
 A final player-specific feature was introduced to capture a sense of coordination between a player's pieces.
 
-$$
-S_I = \frac{|\{s:c_s\geq2\}|}{|\{s:c_s\geq1\}|}
-$$
+```math
+S_I = \frac{\left\lvert\{s:c_s\geq2\}\right\rvert}
+{\left\lvert\{s:c_s\geq1\}\right\rvert}
+```
 
 where $c_s$ is the number of the player's pieces influencing square $s$.
 
@@ -367,7 +368,7 @@ Two separate datasets were created from the features extracted, a game-level 'ma
 - The 34 network features were calcualted for each position, and theerfore had to be aggregated using a mixture of mean, std. and max. where appropriate for each feature, as below.
 
 | Feature | Aggregation | 
-|---|---|---|
+|---|---|
 | General topology | Mean, std. | 
 | Network volatility | Mean, std., max. |
 | Maximum centrality | Mean, max. |
@@ -425,6 +426,7 @@ flowchart TD
 - For comparison (to test the overall hypothesis), 3 feature representations were used: conventional, network, and combined (conventional + network).
 - Before analysis, generally, remaining missing values were median imputed, constant features (0 variance) removed.
 - Features were standardised to have mean of 0 and a standard deviation of 1 (given the various scales used in terms of absolute values etc.)
+
 $$
 z_{ij}=\frac{x_{ij}-\mu_j}{\sigma_j}
 $$
@@ -436,7 +438,7 @@ a. **Spearman Correlation**
 Spearman's rank correlation coefficient calculated between all conventional-network feature pairs.
 
 $$
-\rho_s=\operatorname{corr}(R(X),R(Y))
+\rho_s=\mathrm{corr}(R(X),R(Y))
 $$
 
 where $R(X)$ and $R(Y)$ represent the ranks of the observations of the respective features.

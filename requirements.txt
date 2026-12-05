@@ -1,0 +1,9 @@
+python-chess
+numpy
+pandas
+pyarrow
+networkx
+scipy
+scikit-learn
+matplotlib
+seaborn

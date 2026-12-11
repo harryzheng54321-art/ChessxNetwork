@@ -24,7 +24,7 @@ The most notable feature-pair correlations were:
 
 - This makes sense, since capturing pieces has a direct impact on the number of nodes remaining in the position. As a result, e.g. a negative correlation between mean active node fraction is due to the decreased network participation (i.e. increased isolated nodes) from the simplification of a game.
 - The correlations show that several network features capture relatively similar high-level chess ideas as conventional features.
-- However, correlation between pairs alone is not conclusive for feature redundnacy.
+- However, correlation between pairs alone is not conclusive for feature redundancy.
 
 [Full correlation matrix](output/supporting/exploratory/spearman_cross.csv)
 
@@ -47,10 +47,10 @@ The most notable feature-pair correlations were:
 | Combined | 34.6% | 12.4% | 47.0% |
 
 - Importantly, the network representation captured a lot more of the variance solely w/in PC1, which suggested a greater overlap in characterising a chess game for many of the network features used.
-- Key features in PC1 included mean network volaitility, active node fraction and fragility; whilst PC2 stronglyl described by average path length, diameter and influence density.
+- Key features in PC1 included mean network volaitility, active node fraction and fragility; whilst PC2 strongly described by average path length, diameter and influence density.
 - These suggest that there were two main structural dimensions for the network representation - measures of structural stability in PC1, and of network connectivity in PC2.
 
-- Notably, as you can see on the visualisations, there were no clearly defined groupins in any representation, which perhaps suggests that chess games operate more on continuous variables than any discrete characetristics.
+- Notably, as you can see on the visualisations, there were no clearly defined groupings in any representation, which perhaps suggests that chess games operate more on continuous variables than any discrete characteristics.
 
 [All PCA coefficients](output/supporting/exploratory/pca_loadings.csv)
 
@@ -93,7 +93,7 @@ The 4 most and least predictable network features were:
 | Network | 17 | 4 | Diagonal | 46123.98 |
 | Combined | 31 | 3 | Full | 80357.79 |
 
-- Netwwork representation favoured 4 components and a diagonal covariance structure whereas both conventional and combined representatoins favoured 3 components and full covariance matrices.
+- Network representation favoured 4 components and a diagonal covariance structure whereas both conventional and combined representations favoured 3 components and full covariance matrices.
 - Note that BIC values were used for model selection w/in each representation, not for comparison between representations (given different feature spaces).
 
 ### b. Component Profiles
@@ -148,10 +148,10 @@ For network representation:
 
 - **C0** - Not many outliers in terms of a specific feature, sort of intermediate component w/ moderate volatility, fragility, max. piece centrality etc.
 - **C1** - Very volatile, and structurally fragile games, perhaps sharper and w/ greater concentration on specific areas (pieces) of the board. Fewer defensive edges, perhaps indicating quite double-edged.
-- **C2**- Low fragility and volatilty, notably v. low shift in max.square centrality
+- **C2**- Low fragility and volatility, notably v. low shift in max.square centrality
 - **C3** - Lowest fragility, volatility, low cross-midline ratio etc. Most defence edges, and greater LCC fraction - perhaps indicating the most structurally stable games.
 
-- Overall, the components seem to characterise games through structural stabilty, and distribution of node importance. This is different to the phase transitions and development most notable in the conventional representation.
+- Overall, the components seem to characterise games through structural stability, and distribution of node importance. This is different to the phase transitions and development most notable in the conventional representation.
 
 [Network component profiles](output/results/gmm/network_component_profiles.csv)
 
@@ -173,7 +173,7 @@ For the combined representation:
 - **C1** - Most material captured, longest games. This seems to indicate the longer endgame that are substantially simplified early on.
 - **C2** - Symmetric castling, and intermediate network metrics, perhaps these are the more conventional games which aren't heavily towards the endgame or the opening.
 
-- Notably the combined represntation captures the relationship between conventional and network measures that are both related to higher-level concepts of simplification and transitions to e.g. endgame.
+- Notably the combined representation captures the relationship between conventional and network measures that are both related to higher-level concepts of simplification and transitions to e.g. endgame.
 
 [Combined component profiles](output/results/gmm/combined_component_profiles.csv)
 
@@ -192,13 +192,13 @@ For the combined representation:
 - All the representations showed low silhouette scores, indicating a lot of overlap between components in the feature space.
 - Conventional clustering showed greatest reproducibility under bootstrap ARI.
 - Combined representation notably exhibited lower stabilities - perhaps due to e.g. greater model complexity/dimensionality, although this needs further investigation.
-- All membership probabilites were very high, but this was not equivalent to well-defined clusters.
+- All membership probabilities were very high, but this was not equivalent to well-defined clusters.
 
 [Complete model evaluation results](output/results/gmm/gmm_best_models.csv)#
 
 ### d. Cross-Representation Comparisons
 
-Ageement between clusters across the representations was evaluated using ARI.
+Agreement between clusters across the representations was evaluated using ARI.
 
 
 | | Conventional | Network | Combined |
@@ -249,10 +249,10 @@ Looking at the individual network cluster profiles for some players:
 
 - MVL and Caruana most strongly associated w/ C1 compared to others, which were characterised by the most fragile and volatile games.
 - Conversely Adams and Tomashevsky were most stable and structurally connected (C3).
-- This does seem to match w/ conventional ideas of Adams as a more positional players, whereas e.g. MVL highly tactical.
+- This does seem to match w/ conventional ideas of Adams as a more positional player, whereas e.g. MVL highly tactical.
 - Notably, at this stage both players in a given game were assigned the same membership probabilities so no w/b separation (subtly different question - what games did you tend to be in, vs how did you characterise the game)
 
-### b. Individaul Feature Profiles
+### b. Individual Feature Profiles
 
 <p align="center">
   <img src="output/results/players/game__player_profiles.png"
@@ -293,12 +293,12 @@ Notable examples:
 | Anand | Max. piece betweenness (mean) | -0.440 |
 
 - Tomashevsky seemed to have the most distinctive network profile, w/ larger defence edges, more overlapping influence, and seeming to play strategic, whole-board games.
-- MVL showed greater variability in attack-defence balance, maybe indicating his fighting play; whilst Michael Adams player with notably less variability in shared influence.
+- MVL showed greater variability in attack-defence balance, maybe indicating his fighting play; whilst Michael Adams played with notably less variability in shared influence.
 - Carlsen and Kramnik had high cross-midline ratios, suggesting their play often involved both halves of the board (rather than more cramped maneuvering w/in your own half)
-- These findings do corroborate roughly with human-observed notions of MVl as attacking, Tomashevky and Adams as more positional players.
+- These findings do corroborate roughly with human-observed notions of MVL as attacking, Tomashevsky and Adams as more positional players.
 - Notably some of these network features, e.g. defence edges also overlaps w/ conventional features of less material exchanges, so whether these key characteristics of play are something new that network features offer, or alternative descriptions of conventional features requires further exploration.
 
-- Importantly, many of these deviations were vry small, with no dinstinctive player characteristic more than one standard deviation from dataset average.
+- Importantly, many of these deviations were very small, with no dinstinctive player characteristic more than one standard deviation from dataset average.
 - This may be due to a relatively limited number of features and a small dataset, but would need further investigation and analysis.
 
 [Player feature profiles](output/supporting/players/player_feature_profiles.csv)
@@ -327,13 +327,13 @@ Five-fold cross-validation grouping by tournament, was used to evaluate ability 
 | Baseline | Dummy classifier | 5.26% | 0.0089 |
 
 - Both logistic regression and RF for all representations exceeded the dummy baseline.
-- Best-performing classifier in terms of accurafcy was logistic regression w/ network features (roughly 1.85x chance-level)
-- The performace was, however, only marginally better for logistic regression, and network features were worse w/ RF>
+- Best-performing classifier in terms of accuracy was logistic regression w/ network features (roughly 1.85x chance-level)
+- The performance was, however, only marginally better for logistic regression, and network features were worse w/ RF.
 - Combining network and conventional featured show no clear imporvement in performance.
 
 - However, all performances were relatively low across all models, suggesting features were still insufficient for player identification models
 - This was perhaps due to similar playing strength and increasing universality of chess style, along with a small dataset.
-- Additionally features were aggreated across an entire game (w/ only e.g. mean, max.) losing potential valuable information (a further step could be to approach each phase - opening/middlegame/endgame individually)
+- Additionally features were aggregated across an entire game (w/ only e.g. mean, max.) losing potential valuable information (a further step could be to approach each phase - opening/middlegame/endgame individually)
 - This may ultimately also indicate the use of network features as a descriptive tool rather than a predictive one.
 
 [Full classification results](output/results/classification/classification_results.csv)

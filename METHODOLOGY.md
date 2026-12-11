@@ -64,7 +64,7 @@ flowchart TD
 
 ## Feature Extraction
 
-Two sets of features were used, conventional and network, to determine whether network features could offer something that conventional featuers (i.e. more commonly and traditionally used in science of chess research) couldn't.
+Two sets of features were used, conventional and network, to determine whether network features could offer something that conventional features (i.e. more commonly and traditionally used in science of chess research) couldn't.
 
 ### Conventional Features
 This feature set was adapted from the non-engine-based methods proposed by Mehdiyev (2025) [2]. This was primarily done for simplicity at the exploratory stage, and a clear next step would be to include engine-based features as well (e.g. blunder move counts, measures of evaluation changes over a game).
@@ -86,7 +86,7 @@ The features were split into 3 main categories:
 
 - Opening was defined heuristically to end when both sides' kings moved (i.e. castled or lost the right to castle), and rooks became connected. The maximum opening length was capped at 40 plies.
 - Endgames were defined to begin when the remaining total piece value (using standard piece values - see 2. Material Dynamics) was less than 26 or the queens were both exchanged off.
-- Middlegames were defined to be anything that was neither an openning or an endgame.
+- Middlegames were defined to be anything that was neither an opening or an endgame.
 - These 'phases' during the games were non-overlapping, such that the transition to an endgame would take precedence over other phases.
 - All ply values were taken as absolute values rather than proportions of the total game, as game length is considered a character of the game, rather than something that should necessarily be controlled for.
 - Where the feature is _w/b, separate features were extracted for the white and the black side of the game.
@@ -228,7 +228,7 @@ $$
 
 2. **Centrality**
 
-Measures of centrality investigate the structural importance of specific pieces or squares for a position/network. Betweenness centrality and PageRank were used, in an attempt to complement each other with shortest-path-pased and connectivity-based interpretations.
+Measures of centrality investigate the structural importance of specific pieces or squares for a position/network. Betweenness centrality and PageRank were used, in an attempt to complement each other with shortest-path-based and connectivity-based interpretations.
 
 ##### Betweenness Centrality
 
@@ -360,7 +360,7 @@ where $c_s$ is the number of the player's pieces influencing square $s$.
 
 ## Data Merging
 
-Two separate datasets were created from the features extracted, a game-level 'master' dataset (looking at games as a whole), and a player-level dataset (looking at the white/black side specifically). There was some overlap, but in the player_level dataset features were specifically separate for each colour
+Two separate datasets were created from the features extracted, a game-level 'master' dataset (looking at games as a whole), and a player-level dataset (looking at the white/black side specifically). There was some overlap, but in the player_level dataset features were specifically separate for each colour.
 
 1. Game-level dataset
 
@@ -448,7 +448,7 @@ where $R(X)$ and $R(Y)$ represent the ranks of the observations of the respectiv
 
 It provided an initial idea of which network features were similar in their role to existing conventional metrics
 
-b. **Principal Comoponent Analysis (PCA)**
+b. **Principal Component Analysis (PCA)**
 PCA performed on each feature representation separately. Each principal component represented a linear combination of the original feautres.
 
 $$
@@ -616,7 +616,7 @@ F1_{\mathrm{macro}}=\frac{1}{K}\sum_{k=1}^{K}
 \frac{2TP_k}{2TP_k+FP_k+FN_k}
 $$
 
-- These measures were chosen to give equal importance to every player, whatever the number of observations (though this may be a methodological point worth further considering)/
+- These measures were chosen to give equal importance to every player, whatever the number of observations (though this may be a methodological point worth further considering).
 - Performance was compared against a 'dummy baseline' model which always picked the player w/ the most observations in each training fold.
 
 Overall, classification tried to give a quantitative idea of extent to which network features might capture player information (did not e.g. evaluate validity of GMM components - as separate supervised ML model used).
